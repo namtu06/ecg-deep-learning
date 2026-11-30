@@ -1,0 +1,43 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Dataset files (MIT-BIH)
+data/
+!data/README.md
+
+# Model checkpoints and serialized models
+models/
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Generated results (keep folder structure)
+results/*
+!results/.gitkeep
+
+# Logs
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

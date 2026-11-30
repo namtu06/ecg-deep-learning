@@ -1,0 +1,19 @@
+# ECG data loading and signal processing
+wfdb
+numpy
+pandas
+scipy
+
+# Visualisation
+matplotlib
+seaborn
+
+# Machine learning
+scikit-learn
+
+# Deep learning
+torch
+
+# Jupyter environment
+jupyterlab
+ipykernel
