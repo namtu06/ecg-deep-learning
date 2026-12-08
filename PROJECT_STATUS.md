@@ -138,14 +138,14 @@ Keep the raw dataset out of Git; provide download instructions instead.
 
 ## 6. Completed work
 
-- [ ] Dataset downloaded
-- [ ] Dataset exploration
-- [ ] ECG channel selection
-- [ ] AAMI annotation mapping verified
-- [ ] Heartbeat extraction
-- [ ] Preprocessing and normalization
-- [ ] Subject-independent splitting
-- [ ] Processed datasets saved
+- [x] Dataset downloaded
+- [x] Dataset exploration
+- [x] ECG channel selection
+- [x] AAMI annotation mapping verified
+- [x] Heartbeat extraction
+- [x] Preprocessing and normalization
+- [x] Subject-independent splitting
+- [x] Processed datasets saved
 - [ ] PyTorch Dataset and DataLoaders implemented
 - [ ] Baseline 1D CNN implemented
 - [ ] Baseline CNN trained and evaluated
