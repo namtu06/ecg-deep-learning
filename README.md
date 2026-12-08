@@ -21,7 +21,7 @@ The project focuses on:
 
 Official dataset: https://physionet.org/content/mitdb/1.0.0/
 
-## 3. Agreed methodology
+## 3. Methodology
 
 ### Data preparation
 - Use fixed-length, heartbeat-centred ECG segments aligned around annotated R-peaks.
@@ -52,8 +52,6 @@ Planned experiment areas:
 - Training strategy: learning-rate scheduling, early stopping, and class-weighted loss where justified.
 - Controlled experiments: change a limited number of variables at a time and record configurations and outcomes.
 
-Do not conduct an unnecessarily large architecture search. Keep one primary 1D CNN architecture family.
-
 ### Evaluation
 Classification metrics:
 - Accuracy.
@@ -71,7 +69,7 @@ Computational benchmarking:
 - Number of trainable parameters.
 - Model checkpoint size.
 
-Use validation results for model selection and optimisation. Keep the held-out test set untouched until final evaluation; do not repeatedly tune against test metrics.
+Use validation results for model selection and optimisation. Keep the held-out test set untouched until final evaluation.
 
 ## 4. Notebook structure
 
