@@ -36,9 +36,20 @@ Official dataset: [https://physionet.org/content/mitdb/1.0.0/](https://physionet
 
 ### External dataset
 
-An independent ECG dataset will be used to investigate cross-dataset generalisation.
+The **St Petersburg INCART 12-lead Arrhythmia Database** will be used as an independent external dataset to investigate cross-dataset generalisation.
 
-Dataset selection should consider:
+- 75 annotated ECG recordings from 32 patients.
+- Approximately 30 minutes per recording.
+- 12 standard ECG leads.
+- Sampling frequency: 257 Hz.
+- More than 175,000 beat annotations.
+- Expert beat annotations provided in `.atr` files.
+
+Official dataset: [https://physionet.org/content/incartdb/1.0.0/](https://physionet.org/content/incartdb/1.0.0/)
+
+### External dataset considerations
+
+Dataset selection and preparation should consider:
 
 - Availability of expert beat annotations.
 - Compatibility with the AAMI heartbeat classification task.
