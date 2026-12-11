@@ -144,8 +144,8 @@ Keep the raw dataset out of Git; provide download instructions instead.
 - [x] Preprocessing and normalization
 - [x] Subject-independent splitting
 - [x] Processed datasets saved
-- [ ] PyTorch Dataset and DataLoaders implemented
-- [ ] Baseline 1D CNN implemented
+- [x] PyTorch Dataset and DataLoaders implemented
+- [x] Baseline 1D CNN implemented
 - [ ] Baseline CNN trained and evaluated
 - [ ] Hyperparameter experiments
 - [ ] Architecture experiments
