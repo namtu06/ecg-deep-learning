@@ -44,6 +44,7 @@ The **St Petersburg INCART 12-lead Arrhythmia Database** will be used as an inde
 - Sampling frequency: 257 Hz.
 - More than 175,000 beat annotations.
 - Expert beat annotations provided in `.atr` files.
+- Processed signals and labels are saved under `data/incart/processed/` as `ecg_external.npz` (limited to 50 MB), with aligned annotations in `metadata_external.csv`.
 
 Official dataset: [https://physionet.org/content/incartdb/1.0.0/](https://physionet.org/content/incartdb/1.0.0/)
 
