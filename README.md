@@ -326,7 +326,11 @@ Keep raw datasets out of Git. Provide download instructions instead.
 - [ ] Error analysis and documentation.
 
 ## 8. Outstanding considerations
-
+- Regarding the baseline network training:
+   1. Baseline training: S and F recognition are poor.
+   2. Class-weighted loss: No meaningful improvement.
+   3. Class-aware sampling: No meaningful improvement.
+   4. Validation loss: Deteriorates during training.
 - The existing subject-independent split is unstratified. Preserve patient independence when interpreting class-wise performance.
 - Severe class imbalance requires particular attention to minority-class performance.
 - The current model uses Batch Normalization; alternative normalization methods will be investigated experimentally.
