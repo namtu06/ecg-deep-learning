@@ -32,11 +32,11 @@ The project prioritises systematic CNN development and evaluation rather than co
 - MLII is the selected ECG lead wherever available.
 - Recordings 102 and 104 are excluded because they do not contain MLII.
 
-Official dataset: [https://physionet.org/content/mitdb/1.0.0/](https://physionet.org/content/mitdb/1.0.0/)
+Official dataset: https://physionet.org/content/mitdb/1.0.0/
 
 ### External dataset
 
-The **St Petersburg INCART 12-lead Arrhythmia Database** will be used as an independent external dataset to investigate cross-dataset generalisation.
+The **St Petersburg INCART 12-lead Arrhythmia Database** is being used as an independent external dataset to investigate cross-dataset generalisation.
 
 - 75 annotated ECG recordings from 32 patients.
 - Approximately 30 minutes per recording.
@@ -44,9 +44,12 @@ The **St Petersburg INCART 12-lead Arrhythmia Database** will be used as an inde
 - Sampling frequency: 257 Hz.
 - More than 175,000 beat annotations.
 - Expert beat annotations provided in `.atr` files.
-- Processed signals and labels are saved under `data/incart/processed/` as `ecg_external.npz` (limited to 50 MB), with aligned annotations in `metadata_external.csv`.
+- Lead II is selected for external evaluation.
+- Signals are resampled from 257 Hz to 360 Hz.
+- Processed signals, labels, and RR features are saved under `data/incart/processed/` as `ecg_external.npz`.
+- The compressed dataset is limited to 50 MB, with aligned annotations in `metadata_external.csv`.
 
-Official dataset: [https://physionet.org/content/incartdb/1.0.0/](https://physionet.org/content/incartdb/1.0.0/)
+Official dataset: https://physionet.org/content/incartdb/1.0.0/
 
 ### External dataset considerations
 
@@ -105,23 +108,34 @@ Current baseline architecture:
 - Global average pooling.
 - Final fully connected layer producing five class logits.
 
-The initial architecture will serve as the baseline for subsequent controlled experiments.
+The initial architecture serves as the baseline for subsequent controlled experiments.
 
 ### 3.3 Classification and temporal information
 
 The primary input is the fixed-length ECG waveform surrounding each annotated heartbeat.
 
-An additional experiment will investigate whether beat-to-beat timing information improves classification.
+An additional experiment investigates whether beat-to-beat timing information improves classification.
 
-Potential additional features:
+Three RR-derived features are currently used:
 
-- Previous RR interval.
-- Current RR interval.
-- Relative RR interval compared with neighbouring beats.
+- Previous RR interval (ms).
+- Next RR interval (ms).
+- Relative RR interval, calculated as the previous RR interval divided by the mean of the previous and next RR intervals.
 
-This is particularly relevant to distinguishing premature supraventricular beats (Class S) from normal beats (Class N).
+The RR features are standardized using statistics calculated from the MIT-BIH training set, which are then applied to validation and test data.
 
-The morphology-only CNN will serve as the reference model for evaluating the contribution of temporal features.
+An additional RR-processing step identifies unusually long RR intervals and replaces invalid values using median imputation.
+
+This experiment is particularly relevant to distinguishing premature supraventricular beats (Class S) from normal beats (Class N), since their timing characteristics may provide information not captured by the fixed-length waveform alone.
+
+The RR-enhanced model uses a separate fully connected branch to process the three RR features. Its learned representation is concatenated with the waveform CNN representation before classification.
+
+Two separate architectures are maintained:
+
+1. **Morphology-only ResNet:** Processes ECG waveform segments alone.
+2. **RR-enhanced ResNet:** Processes ECG waveform segments and RR-derived features.
+
+Both models use the same underlying residual CNN architecture.
 
 ### 3.4 Optimization experiments
 
@@ -215,6 +229,7 @@ Use validation results for model selection and optimisation. Keep the held-out M
    - Verify AAMI annotation mapping.
    - Extract heartbeat-centred ECG windows.
    - Investigate preprocessing and normalization.
+   - Extract RR-interval features.
    - Create subject-independent train/validation/test splits.
    - Save processed data and split assignments.
 
@@ -224,7 +239,9 @@ Use validation results for model selection and optimisation. Keep the held-out M
    - Build the initial 1D ResNet.
    - Establish training and validation workflows.
    - Train the morphology-only baseline.
-   - Record baseline classification and computational metrics.
+   - Implement the RR-enhanced ResNet.
+   - Train the RR-enhanced model.
+   - Record training curves and validation metrics.
    - Save model checkpoints.
 
 3. `03_cnn_optimisation.ipynb`
@@ -266,6 +283,7 @@ ecg-arrhythmia-classification/
 │   └── utils.py
 ├── data/
 ├── models/
+├── checkpoints/
 ├── results/
 │   ├── figures/
 │   ├── metrics/
@@ -295,6 +313,14 @@ Keep raw datasets out of Git. Provide download instructions instead.
 - [x] Recordings 201 and 202 grouped together.
 - [x] Subject-independent train/validation/test split created.
 - [x] Patient independence verified.
+- [x] RR-interval features extracted for MIT-BIH.
+- [x] RR-feature preprocessing and invalid-value handling implemented.
+- [x] Processed MIT-BIH arrays and split metadata saved.
+- [x] INCART ECG segments extracted.
+- [x] INCART Lead II resampled from 257 Hz to 360 Hz.
+- [x] INCART RR features extracted.
+- [x] INCART processed dataset saved with a 50 MB compressed-file limit.
+- [x] INCART metadata saved with aligned sample indices.
 
 ### Deep learning
 
@@ -304,37 +330,56 @@ Keep raw datasets out of Git. Provide download instructions instead.
 - [x] Input tensor dimensions verified.
 - [x] Initial 1D ResNet implemented.
 - [x] Forward pass verified.
-- [ ] Baseline CNN trained and evaluated.
-- [ ] Baseline checkpoint saved.
+- [x] Baseline CNN trained for 20 epochs.
+- [x] Baseline best-validation checkpoint saved.
+- [x] Training and validation loss and macro-F1 curves implemented.
+- [x] Class-weighted loss investigated.
+- [x] Class-aware sampling investigated.
+- [x] RR-enhanced ResNet implemented.
+- [x] Separate RR-enhanced Dataset and DataLoaders implemented.
+- [x] RR features standardized using training-set statistics.
+- [x] RR-enhanced CNN trained for 20 epochs.
+- [x] RR-enhanced best-validation checkpoint saved.
 
-### Remaining work
+### Current model checkpoints
+
+Both models are saved separately under `checkpoints/`:
+
+- `baseline_best.pth`
+- `rr_enhanced_best.pth`
+
+Each checkpoint contains model weights, optimizer state, best epoch, validation macro-F1, and validation loss.
+
+The RR-enhanced model achieved a best validation macro-F1 of **0.4564** during its initial 20-epoch training run.
+
+This is a validation result, not a final test-set result. A direct model comparison and further optimization remain outstanding.
+
+## 8. Remaining work
 
 - [ ] Independently verify AAMI annotation mapping.
-- [ ] Finalize and document normalization strategy.
-- [ ] Save processed datasets and split metadata.
-- [ ] Train and evaluate baseline CNN.
-- [ ] Hyperparameter experiments.
-- [ ] Architecture experiments.
-- [ ] Normalization experiments.
-- [ ] Training-strategy experiments.
-- [ ] Evaluate RR-interval features.
+- [ ] Finalize and document the waveform normalization strategy.
+- [ ] Complete controlled normalization experiments.
+- [ ] Run selected architecture and hyperparameter experiments.
+- [ ] Investigate training strategies and class-imbalance approaches further.
+- [ ] Compare waveform-only and RR-enhanced models using validation results.
+- [ ] Evaluate whether RR features improve minority-class recognition.
 - [ ] Select optimized CNN using validation data.
-- [ ] Select and prepare an external ECG dataset.
-- [ ] Held-out MIT-BIH test evaluation.
-- [ ] External cross-dataset evaluation.
-- [ ] Computational benchmarking.
-- [ ] Error analysis and documentation.
+- [ ] Perform held-out MIT-BIH test evaluation.
+- [ ] Perform external INCART cross-dataset evaluation.
+- [ ] Investigate external dataset label and lead compatibility.
+- [ ] Benchmark computational efficiency.
+- [ ] Perform error analysis.
+- [ ] Document final results, limitations, and trade-offs.
 
-## 8. Outstanding considerations
-- Regarding the baseline network training:
-   1. Baseline training: S and F recognition are poor.
-   2. Class-weighted loss: No meaningful improvement.
-   3. Class-aware sampling: No meaningful improvement.
-   4. Validation loss: Deteriorates during training.
-- The existing subject-independent split is unstratified. Preserve patient independence when interpreting class-wise performance.
-- Severe class imbalance requires particular attention to minority-class performance.
-- The current model uses Batch Normalization; alternative normalization methods will be investigated experimentally.
-- RR intervals may provide useful timing context that is absent from fixed-length waveform windows.
-- External dataset compatibility, annotation harmonization, and signal preprocessing must be addressed before cross-dataset evaluation.
-- Avoid changing several experimental variables simultaneously.
-- Prioritize reproducible experiments and meaningful comparisons over unnecessary architectural complexity.
+## 9. Outstanding considerations
+
+- **Baseline classification:** Recognition of S and F beats remains challenging.
+- **Class imbalance:** Class-weighted loss and class-aware sampling have not produced meaningful improvements so far.
+- **Validation behaviour:** The baseline validation loss deteriorates during training, indicating potential overfitting.
+- **Data splitting:** The existing subject-independent split is unstratified. Preserve patient independence when interpreting class-wise performance.
+- **Normalization:** The current models use Batch Normalization. Group Normalization and Layer Normalization remain to be investigated.
+- **RR features:** RR intervals provide additional timing context that is absent from fixed-length waveform windows. Their contribution to classification performance has not yet been established.
+- **External generalisation:** INCART has different acquisition characteristics, sampling frequency, and lead configuration. Cross-dataset performance may therefore be substantially different from MIT-BIH performance.
+- **Reproducibility:** Preserve experimental configurations, seeds, validation metrics, and checkpoints.
+- **Experimental scope:** Avoid changing several experimental variables simultaneously. Prioritise reproducible experiments and meaningful comparisons over unnecessary architectural complexity.
+- **Evaluation integrity:** Do not use the held-out MIT-BIH test set or external dataset for hyperparameter tuning or model selection.
