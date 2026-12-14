@@ -40,7 +40,7 @@ if torch.cuda.is_available():
     
 
 DATA_DIR = Path(".")
-CHECKPOINT_DIR = Path("checkpoints")
+CHECKPOINT_DIR = Path("notebooks/checkpoints")
 RESULTS_DIR = Path("results")
 
 CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
@@ -527,6 +527,43 @@ print("\nTraining completed.")
 print("Best epoch:", best_epoch)
 print("Best validation macro-F1:", best_val_f1)
 print(f"Total training time: {training_time:.2f} seconds")
+
+# ============================================================
+# TRAINING AND VALIDATION LOSS VISUALIZATION
+# ============================================================
+
+history_df = pd.DataFrame(training_history)
+
+plt.figure(figsize=(10, 5))
+
+plt.plot(
+    history_df["epoch"],
+    history_df["train_loss"],
+    label="Training Loss",
+    marker="o"
+)
+
+plt.plot(
+    history_df["epoch"],
+    history_df["val_loss"],
+    label="Validation Loss",
+    marker="o"
+)
+
+plt.axvline(
+    best_epoch,
+    linestyle="--",
+    label=f"Best Epoch ({best_epoch})"
+)
+
+plt.xlabel("Epoch")
+plt.ylabel("Cross-Entropy Loss")
+plt.title("Training and Validation Loss")
+plt.xticks(history_df["epoch"])
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
 
 # ============================================================
 # MIT-BIH TEST EVALUATION
