@@ -56,6 +56,10 @@ The [INCART database](https://physionet.org/content/incartdb/1.0.0/) is used for
 
 The external dataset is kept separate from model development and hyperparameter selection.
 
+<div style="text-align: center;">
+
+    HOX!! Best baseline (and later on optimized) models were chosen based on their macro F1 score because choosing purely based on loss or accuracy may not be the best for generalization (maybe, this is just me purely guessing)
+</div>
 
 ## 3. Data Preparation
 
@@ -75,9 +79,9 @@ Heartbeat-centred ECG segments are extracted around annotated R-peaks.
 Annotations are mapped to the five AAMI heartbeat classes:
 
 - N: Normal and bundle branch block beats.
-- S: Supraventricular ectopic beats.
-- V: Ventricular ectopic beats.
-- F: Fusion beats.
+- S: Supraventricular ectopic beats (out-of-place beats originating from parts above the ventricles, e.g. atria).
+- V: Ventricular ectopic beats (out-of-place beats originating from ventricles).
+- F: Fusion beats (fusion of any of the above).
 - Q: Unknown or unclassifiable beats.
 
 Boundary segments extending beyond recording limits are discarded.
