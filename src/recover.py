@@ -62,19 +62,18 @@ CLASS_NAMES = ["N", "S", "V", "F", "Q"]
 INPUT_CHANNELS = 1
 INPUT_LENGTH = 252
 
-# Baseline architecture
+# Winning architecture
 BASE_CHANNELS = 32
-N_BLOCKS = 3
+N_BLOCKS = 16
 STRIDE = 2
+DROPOUT_RATE = 0.2
+NORM_TYPE = "batch"
 
-# TRAINING CONFIGS
-
-BATCH_SIZE = 256
-LEARNING_RATE = 0.001
+# Winning training configuration
+BATCH_SIZE = 128
+LEARNING_RATE = 3e-4
+WEIGHT_DECAY = 1e-4
 EPOCHS = 20
-
-# EXPERIMENTAL CONFIGURATIONS
-NORMALIZATION_TYPES = ["batch", "group", "layer"]
 
 print("Experiment configuration initialized.")
 
@@ -195,6 +194,17 @@ train_loader = DataLoader(
 
 val_loader = DataLoader(
     val_dataset,
+    batch_size=BATCH_SIZE,
+    shuffle=False,
+    num_workers=0
+)
+
+test_dataset = ECGDatasetWithRR(
+    X_test, rr_test_norm, y_test
+)
+
+test_loader = DataLoader(
+    test_dataset,
     batch_size=BATCH_SIZE,
     shuffle=False,
     num_workers=0
@@ -427,27 +437,146 @@ def evaluate_rr(model, loader, criterion, device):
 
 experiment_results = []
 
-def record_experiment(
-    experiment_name,
-    configuration,
-    best_epoch,
-    best_val_loss,
-    best_val_accuracy,
-    best_val_f1,
-    trainable_parameters,
-    training_time
-):
-    experiment_results.append({
-        "experiment": experiment_name,
-        "configuration": configuration,
-        "best_epoch": best_epoch,
-        "val_loss": best_val_loss,
-        "val_accuracy": best_val_accuracy,
-        "val_macro_f1": best_val_f1,
-        "parameters": trainable_parameters,
-        "training_time_seconds": training_time
+# ============================================================
+# FINAL MODEL TRAINING
+# ============================================================
+
+print("\nInitializing final RR-enhanced ResNet...")
+
+model = Resnet1DWithRRCapped(
+    in_channels=INPUT_CHANNELS,
+    stride=STRIDE,
+    n_blocks=N_BLOCKS,
+    norm_type=NORM_TYPE,
+    dropout_rate=DROPOUT_RATE,
+    verbose=False
+).to(DEVICE)
+
+criterion = nn.CrossEntropyLoss()
+
+optimizer = optim.Adam(
+    model.parameters(),
+    lr=LEARNING_RATE,
+    weight_decay=WEIGHT_DECAY
+)
+
+print("Trainable parameters:", sum(
+    p.numel() for p in model.parameters()
+    if p.requires_grad
+))
+
+# ============================================================
+# TRAINING LOOP
+# ============================================================
+
+best_val_f1 = -1.0
+best_epoch = 0
+best_model_state = None
+
+training_history = []
+
+training_start = time.time()
+
+for epoch in range(1, EPOCHS + 1):
+
+    train_loss, train_accuracy, train_f1 = train_one_epoch_rr(
+        model,
+        train_loader,
+        criterion,
+        optimizer,
+        DEVICE
+    )
+
+    val_loss, val_accuracy, val_f1 = evaluate_rr(
+        model,
+        val_loader,
+        criterion,
+        DEVICE
+    )
+
+    training_history.append({
+        "epoch": epoch,
+        "train_loss": train_loss,
+        "train_accuracy": train_accuracy,
+        "train_macro_f1": train_f1,
+        "val_loss": val_loss,
+        "val_accuracy": val_accuracy,
+        "val_macro_f1": val_f1
     })
 
-results_df = pd.DataFrame(experiment_results)
+    print(
+        f"Epoch [{epoch}/{EPOCHS}] "
+        f"Train Loss: {train_loss:.4f} | "
+        f"Train F1: {train_f1:.4f} | "
+        f"Val Loss: {val_loss:.4f} | "
+        f"Val Accuracy: {val_accuracy:.4f} | "
+        f"Val Macro-F1: {val_f1:.4f}"
+    )
 
-print("Experiment tracking initialized.")
+    if val_f1 > best_val_f1:
+        best_val_f1 = val_f1
+        best_epoch = epoch
+        best_model_state = copy.deepcopy(model.state_dict())
+
+training_time = time.time() - training_start
+
+# Restore best validation checkpoint
+model.load_state_dict(best_model_state)
+
+print("\nTraining completed.")
+print("Best epoch:", best_epoch)
+print("Best validation macro-F1:", best_val_f1)
+print(f"Total training time: {training_time:.2f} seconds")
+
+# ============================================================
+# MIT-BIH TEST EVALUATION
+# ============================================================
+
+test_loss, test_accuracy, test_f1 = evaluate_rr(
+    model,
+    test_loader,
+    criterion,
+    DEVICE
+)
+
+print("\nMIT-BIH TEST RESULTS")
+print("====================")
+print(f"Test loss:     {test_loss:.4f}")
+print(f"Test accuracy: {test_accuracy:.4f}")
+print(f"Test macro-F1: {test_f1:.4f}")
+
+# ============================================================
+# SAVE FINAL MODEL
+# ============================================================
+
+torch.save(
+    {
+        "model_state_dict": model.state_dict(),
+        "best_epoch": best_epoch,
+        "best_val_macro_f1": best_val_f1,
+        "test_loss": test_loss,
+        "test_accuracy": test_accuracy,
+        "test_macro_f1": test_f1,
+        "training_history": training_history,
+        "config": {
+            "n_blocks": N_BLOCKS,
+            "stride": STRIDE,
+            "norm_type": NORM_TYPE,
+            "dropout_rate": DROPOUT_RATE,
+            "learning_rate": LEARNING_RATE,
+            "weight_decay": WEIGHT_DECAY,
+            "batch_size": BATCH_SIZE,
+            "epochs": EPOCHS
+        },
+        "rr_mean": rr_mean,
+        "rr_std": rr_std
+    },
+    CHECKPOINT_DIR / "final_rr_resnet.pth"
+)
+
+pd.DataFrame(training_history).to_csv(
+    RESULTS_DIR / "final_training_history.csv",
+    index=False
+)
+
+print("\nFinal model and training history saved.")
