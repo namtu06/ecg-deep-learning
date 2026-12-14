@@ -28,7 +28,12 @@ The primary dataset is the [MIT-BIH Arrhythmia Database](https://physionet.org/c
 - Expert beat annotations provided in `.atr` files.
 - MLII selected wherever available.
 - Records 102 and 104 excluded because they do not contain MLII.
-- Records 201 and 202 kept in the same subject-level split.
+- Records 201 and 202 kept in the same subject-level split (because they came from the same patient).
+
+<div style="text-align: center;">
+    <img src="images/psd_inspect.png" alt="Image Title" style="width:625px; height:auto;"/>
+    <figcaption>Inspection of signals' PSD</figcaption>
+</div>
 
 ### St Petersburg INCART 12-lead Arrhythmia Database
 
@@ -42,7 +47,15 @@ The [INCART database](https://physionet.org/content/incartdb/1.0.0/) is used for
 - Processed signals, labels, and RR features stored in `data/incart/processed/ecg_external.npz`.
 - Aligned annotation metadata stored in `metadata_external.csv`.
 
+<figure style="display: grid; text-align: center">
+  <img src="images\orig_sig.png" alt="Image 1" style="width: 100%;">
+  <img src="images\resampled_sig.png" alt="Image 2" style="width: 100%;">
+
+  <figcaption>Original and resampled signal</figcaption>
+</figure>
+
 The external dataset is kept separate from model development and hyperparameter selection.
+
 
 ## 3. Data Preparation
 
@@ -69,6 +82,12 @@ Annotations are mapped to the five AAMI heartbeat classes:
 
 Boundary segments extending beyond recording limits are discarded.
 
+<figure style="display: grid; text-align: center">
+  <img src="images\pre_classification.png" alt="Image 1" style="width: 100%;">
+
+  <figcaption>Original and resampled signal</figcaption>
+</figure>
+
 ### Data splitting
 
 The MIT-BIH dataset is divided into training, validation, and test sets using subject-independent splitting.
@@ -94,7 +113,12 @@ Invalid and unusually long RR intervals are handled through the established RR p
 
 ## 4. Model Architecture
 
-The project uses custom 1D Residual CNNs implemented in PyTorch.
+The project uses custom 1D Residual CNNs implemented in PyTorch, implemented similarly to the figure under.
+
+<div style="text-align: center;">
+    <img src="images/ResBlock.png" alt="Image Title" style="width:250px; height:auto;"/>
+    <figcaption>Residual Block configuration</figcaption>
+</div>
 
 Two architectures were developed:
 
@@ -110,7 +134,14 @@ Two architectures were developed:
 - Concatenates waveform and RR representations before classification.
 - Investigates whether temporal information improves recognition of heartbeat classes.
 
-Both architectures use `CrossEntropyLoss` and the Adam optimizer.
+Both architectures use `CrossEntropyLoss`, the Adam optimizer, and maximum channel-count capped at 256 (so training doesn't go on for too long). Because for simplicity sake and RR-enhanced ResNet's initial training did better, optimizations and modifications in the next stage will be applied to RR-enhanced network.
+
+<figure style="display: grid; text-align: center">
+  <img src="images\raw_baseline.png" alt="Image 1" style="width: 100%;">
+  <img src="images\RR_enhanced_baseline.png" alt="Image 2" style="width: 100%;">
+
+  <figcaption>Morphology-only and RR-enhanced ResNets initial training</figcaption>
+</figure>
 
 ## 5. Model Optimization
 
@@ -130,6 +161,14 @@ The investigated areas included:
 - RR-enhanced classification.
 
 Experiments were evaluated primarily using validation macro-F1, alongside validation loss, accuracy, parameter count, and training time.
+
+<figure style="display: grid; text-align: center">
+  <img src="images\final1.png" alt="Image 1" style="width: 100%;">
+  <img src="images\final2.png" alt="Image 2" style="width: 100%;">
+  <img src="images\final3.png" alt="Image 3" style="width: 100%;">
+  <img src="images\final4.png" alt="Image 4" style="width: 100%;">
+  <figcaption>Training the RR-enhanced networks with final optimized parameters</figcaption>
+</figure>
 
 ### Selected model configuration
 
@@ -235,7 +274,7 @@ ecg-deep-learning/
 │   ├── 03_cnn_optimisation.ipynb
 │   └── 04_model_benchmarking.ipynb
 ├── src/
-│   ├── recover.py (because google collab likes to disconnect my runtime before i get to save everything!)
+│   └── recover.py (because google collab likes to disconnect my runtime before i get to save everything!)
 ├── data/
 │   ├── mitdb/
 │   │   └── processed/
@@ -245,11 +284,12 @@ ecg-deep-learning/
 │           ├── ecg_external.npz
 │           └── metadata_external.csv
 ├── checkpoints/
+│   └── baseline_best.pth
+│   └── rr_enhanced_best.pth
 │   └── final_rr_resnet.pth
 ├── results/
 │   └── final_training_history.csv
 ├── README.md
-├── PROJECT_STATUS.md
 ├── requirements.txt
 └── .gitignore
 ```
