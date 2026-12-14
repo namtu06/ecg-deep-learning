@@ -56,10 +56,7 @@ The [INCART database](https://physionet.org/content/incartdb/1.0.0/) is used for
 
 The external dataset is kept separate from model development and hyperparameter selection.
 
-<div style="text-align: center;">
 
-    HOX!! Best baseline (and later on optimized) models were chosen based on their macro F1 score because choosing purely based on loss or accuracy may not be the best for generalization (maybe, this is just me purely guessing)
-</div>
 
 ## 3. Data Preparation
 
@@ -146,6 +143,11 @@ Both architectures use `CrossEntropyLoss`, the Adam optimizer, and maximum chann
 
   <figcaption>Morphology-only and RR-enhanced ResNets initial training</figcaption>
 </figure>
+
+<div style="text-align: center;">
+
+    HOX!! Best baseline (and later on optimized) models were chosen based on their macro F1 score because choosing purely based on loss or accuracy may not be the best for generalization (maybe, this is just me purely guessing)
+</div>
 
 ## 5. Model Optimization
 
