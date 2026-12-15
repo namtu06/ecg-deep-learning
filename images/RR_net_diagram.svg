@@ -1,0 +1,139 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 633.5 909" width="633.5" height="909" id="m908600__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .m-note .m-shape{fill:var(--m-note-fill);stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-heading{font-size:14px;font-weight:600}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m908600__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-text:#1f1f1f;--m-note-fill:#fef9e7;--m-note-stroke:#f39c12;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m908600__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-text:#e3e3e3;--m-note-fill:#69550d;--m-note-stroke:#f39c12;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m908600__root .outer-box{fill:var(--m-text);stroke:var(--m-node-stroke);stroke-width:1.75px;fill-opacity:0.06}#m908600__root .rect-pill{fill:var(--m-bg);stroke:var(--m-node-stroke);stroke-width:1.5px}#m908600__root .header-text{fill:var(--m-text);font-size:14px;font-weight:600;white-space:pre}#m908600__root .label-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}#m908600__root .arrow-line,#m908600__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#m908600__root .annotation-text{fill:var(--m-text);font-size:12px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#m908600__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="m908600__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-group shape outer cluster" id="m908600__group__g0" data-role="group">
+      <rect x="15" y="102" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="100" y="124" class="m-label t-heading header-text" text-anchor="middle">ResidualBlock 0</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m908600__node__n1" data-role="step">
+      <rect x="440" y="102" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="525" y="135" class="m-label t-heading header-text" text-anchor="middle">Linear (3 -&gt; 16)</text>
+      <text x="525" y="157" class="m-label t-heading header-text" text-anchor="middle">ReLU</text>
+    </g>
+    <g class="m-group shape outer cluster" id="m908600__group__g2" data-role="group">
+      <rect x="15" y="212" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="100" y="234" class="m-label t-heading header-text" text-anchor="middle">ResidualBlock 1</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m908600__node__n3" data-role="step">
+      <rect x="440" y="212" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="525" y="245" class="m-label t-heading header-text" text-anchor="middle">Linear (16 -&gt; 16)</text>
+      <text x="525" y="267" class="m-label t-heading header-text" text-anchor="middle">ReLU</text>
+    </g>
+    <g class="m-group shape outer cluster" id="m908600__group__g4" data-role="group">
+      <rect x="15" y="322" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="100" y="344" class="m-label t-heading header-text" text-anchor="middle">ResidualBlock 2</text>
+    </g>
+    <g class="m-group shape outer cluster" id="m908600__group__g5" data-role="group">
+      <rect x="15" y="432" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="100" y="454" class="m-label t-heading header-text" text-anchor="middle">AdaptiveAvgPool1d</text>
+    </g>
+    <g class="m-group shape outer cluster" id="m908600__group__g6" data-role="group">
+      <rect x="15" y="542" width="178.5" height="88" class="m-shape outer-box"/>
+      <text x="100" y="564" class="m-label t-heading header-text" text-anchor="middle">Flatten</text>
+    </g>
+    <g class="m-group shape outer cluster" id="m908600__group__g7" data-role="group">
+      <rect x="219" y="696" width="195.5" height="88" class="m-shape outer-box"/>
+      <text x="312.5" y="718" class="m-label t-heading header-text" text-anchor="middle">Concatenate (dim=1)</text>
+    </g>
+    <g class="m-group shape outer cluster" id="m908600__group__g8" data-role="group">
+      <rect x="219" y="806" width="195.5" height="88" class="m-shape outer-box"/>
+      <text x="312.5" y="828" class="m-label t-heading header-text" text-anchor="middle">Linear (112 -&gt; 5)</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n9" data-role="step">
+      <rect x="34" y="37" width="149" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="108.5" y="47" class="m-label t-label label-text" text-anchor="middle">Batch, 1, Length</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n10" data-role="step">
+      <rect x="492.3" y="37" width="82.4" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="533.5" y="47" class="m-label t-label label-text" text-anchor="middle">Batch, 3</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n11" data-role="step">
+      <rect x="42.5" y="147" width="115" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="100" y="157" class="m-label t-label label-text" text-anchor="middle">Batch, 32, L</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n12" data-role="step">
+      <rect x="42.5" y="257" width="132" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="108.5" y="267" class="m-label t-label label-text" text-anchor="middle">Batch, 64, L/2</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n13" data-role="step">
+      <rect x="42.5" y="367" width="132" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="108.5" y="377" class="m-label t-label label-text" text-anchor="middle">Batch, 96, L/4</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n14" data-role="step">
+      <rect x="51" y="477" width="115" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="108.5" y="487" class="m-label t-label label-text" text-anchor="middle">Batch, 96, 1</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n15" data-role="step">
+      <rect x="59.15" y="587" width="90.2" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="104.25" y="597" class="m-label t-label label-text" text-anchor="middle">Batch, 96</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n16" data-role="step">
+      <rect x="263.5" y="741" width="98" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="312.5" y="751" class="m-label t-label label-text" text-anchor="middle">Batch, 112</text>
+    </g>
+    <g class="m-node shape inner" id="m908600__node__n17" data-role="step">
+      <rect x="271.3" y="851" width="82.4" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="312.5" y="861" class="m-label t-label label-text" text-anchor="middle">Batch, 5</text>
+    </g>
+    <g class="m-edge" id="m908600__edge__pt__pt__0" data-role="connector">
+      <line x1="104.25" y1="663" x2="529.25" y2="663" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n9__n11__0" data-role="connector">
+      <line x1="104.25" y1="57" x2="104.25" y2="100.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n11__n12__0" data-role="connector">
+      <line x1="104.25" y1="190" x2="104.25" y2="210.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n12__n13__0" data-role="connector">
+      <line x1="104.25" y1="300" x2="104.25" y2="320.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n13__n14__0" data-role="connector">
+      <line x1="104.25" y1="410" x2="104.25" y2="430.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n14__n15__0" data-role="connector">
+      <line x1="104.25" y1="520" x2="104.25" y2="540.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n15__pt__0" data-role="connector">
+      <line x1="104.25" y1="630" x2="104.25" y2="663" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__pt__n16__0" data-role="connector">
+      <line x1="316.75" y1="663" x2="316.75" y2="694.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n16__n17__0" data-role="connector">
+      <line x1="316.75" y1="784" x2="316.75" y2="804.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n10__n1__0" data-role="connector">
+      <line x1="529.25" y1="57" x2="529.25" y2="100.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n1__n3__0" data-role="connector">
+      <line x1="529.25" y1="190" x2="529.25" y2="210.65" class="m-path arrow-line" marker-end="url(#m908600__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m908600__edge__n3__pt__0" data-role="connector">
+      <line x1="529.25" y1="300" x2="529.25" y2="663" class="m-path bus-line"/>
+    </g>
+    <g class="m-node m-note" id="m908600__note__a0" data-role="annotation">
+      <text x="32" y="25" class="m-label t-label annotation-text" text-anchor="start">ECG Waveform: x</text>
+    </g>
+    <g class="m-node m-note" id="m908600__note__a1" data-role="annotation">
+      <text x="465.5" y="25" class="m-label t-label annotation-text" text-anchor="start">RR Features: rr</text>
+    </g>
+    <g class="m-node m-note" id="m908600__note__a2" data-role="annotation">
+      <text x="202" y="135" class="m-label t-label annotation-text" text-anchor="start">(stride=1)</text>
+    </g>
+    <g class="m-node m-note" id="m908600__note__a3" data-role="annotation">
+      <text x="202" y="245" class="m-label t-label annotation-text" text-anchor="start">(stride=2)</text>
+    </g>
+    <g class="m-node m-note" id="m908600__note__a4" data-role="annotation">
+      <text x="202" y="355" class="m-label t-label annotation-text" text-anchor="start">(stride=2)</text>
+    </g>
+  </g>
+</svg>

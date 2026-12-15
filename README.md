@@ -135,7 +135,13 @@ Two architectures were developed:
 - Concatenates waveform and RR representations before classification.
 - Investigates whether temporal information improves recognition of heartbeat classes.
 
-Both architectures use `CrossEntropyLoss`, the Adam optimizer, and maximum channel-count capped at 256 (so training doesn't go on for too long). Because for simplicity sake and RR-enhanced ResNet's initial training did better, optimizations and modifications in the next stage will be applied to RR-enhanced network.
+<figure style="text-align: center;">
+  <img src="images\RR_net_diagram.svg" alt="Image 1" style="width: 50%;">
+
+  <figcaption>RR-enhanced ResNet architecture and data flow</figcaption>
+</figure>
+
+Both architectures use `CrossEntropyLoss`, the Adam optimizer, and maximum channel-count capped at 256 (so training doesn't go on for too long). For simplicity in optimization sweeping sake and because RR-enhanced ResNet's initial training did better, optimizations and modifications in the next stage will be applied to RR-enhanced network.
 
 <figure style="display: grid; text-align: center">
   <img src="images\raw_baseline.png" alt="Image 1" style="width: 100%;">
