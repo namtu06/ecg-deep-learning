@@ -1,3 +1,19 @@
+<style>
+  body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+  }
+  a {
+    color: #58a6ff;
+  }
+  pre, code {
+    background-color: #161b22 !important;
+    color: #c9d1d9 !important;
+    border-color: #30363d !important;
+  }
+</style>
+
+
 # ECG Arrhythmia Classification with Deep Learning
 
 A PyTorch-based deep-learning project for five-class ECG heartbeat classification using the MIT-BIH Arrhythmia Database. The project investigates 1D Residual CNN architectures, RR-interval features, systematic hyperparameter optimization, and cross-dataset generalisation to the St Petersburg INCART database.
