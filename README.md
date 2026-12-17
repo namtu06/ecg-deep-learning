@@ -1,20 +1,7 @@
-<style>
-  body {
-    background-color: #0d1117;
-    color: #c9d1d9;
-  }
-  a {
-    color: #58a6ff;
-  }
-  pre, code {
-    background-color: #161b22 !important;
-    color: #c9d1d9 !important;
-    border-color: #30363d !important;
-  }
-</style>
 
 
-# ECG Arrhythmia Classification with Deep Learning
+
+# [ECG Arrhythmia Classification with Deep Learning](https://github.com/namtu06/ecg-deep-learning)
 
 A PyTorch-based deep-learning project for five-class ECG heartbeat classification using the MIT-BIH Arrhythmia Database. The project investigates 1D Residual CNN architectures, RR-interval features, systematic hyperparameter optimization, and cross-dataset generalisation to the St Petersburg INCART database.
 
@@ -254,43 +241,152 @@ The final retraining run is distinct from the original optimization experiment. 
 
 ## 6. Evaluation
 
-### Classification performance
+### 6.1 Evaluation protocol
 
-The following metrics are used:
+The final model was evaluated on two datasets:
+
+1. **MIT-BIH held-out test set:** Patient-independent evaluation on subjects excluded from training and validation.
+2. **INCART external dataset:** Independent cross-dataset evaluation using the model trained exclusively on MIT-BIH, without fine-tuning or retraining.
+
+The same trained checkpoint, class encoding, and MIT-BIH training-set RR normalization statistics were used for both evaluations.
+
+The following metrics were calculated:
 
 - Accuracy.
-- Macro precision.
-- Macro recall.
-- Macro F1-score.
+- Macro precision, recall, and F1-score.
 - Per-class precision, recall, and F1-score.
-- Confusion matrix.
+- Confusion matrices.
+- Classification loss.
 
-Macro-F1 and per-class recall are particularly important because of the substantial class imbalance.
+### 6.2 Final model configuration
 
-### Generalisation
+| Hyperparameter | Value |
+|---|---:|
+| Architecture | RR-enhanced ResNet |
+| Residual blocks | 16 |
+| Maximum channels | 256 |
+| Normalization | BatchNorm |
+| Dropout | 0.2 |
+| Stride | 2 |
+| Batch size | 128 |
+| Learning rate | 0.0003 |
+| Weight decay | 0.0001 |
+| Optimizer | Adam |
+| Loss function | CrossEntropyLoss |
+| Maximum epochs | 20 |
+| Random seed | 42 |
+| Trainable parameters | 5,005,861 |
 
-Evaluation includes:
+### 6.3 MIT-BIH held-out test results
 
-- Patient-independent MIT-BIH test performance.
-- External INCART cross-dataset performance.
-- Per-class performance differences between datasets.
-- Robustness to differences in sampling frequency, ECG lead, amplitude scaling, and recording conditions.
+The final retrained model achieved the following results on the 31,734-sample held-out test set:
 
-### Training behaviour
+| Metric | Result |
+|---|---:|
+| Test loss | 1.1022 |
+| Accuracy | 0.8273 |
+| Macro precision | 0.3727 |
+| Macro recall | 0.3690 |
+| Macro F1-score | 0.3305 |
 
-- Training and validation loss curves.
-- Validation macro-F1 across epochs.
-- Convergence behaviour.
-- Overfitting analysis.
+**Per-class performance:**
 
-### Computational benchmarking
+| Class | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| N | 0.8773 | 0.9427 | 0.9088 | 25,991 |
+| S | 0.3562 | 0.0173 | 0.0329 | 1,506 |
+| V | 0.6280 | 0.8080 | 0.7067 | 2,135 |
+| F | 0.0020 | 0.0769 | 0.0039 | 26 |
+| Q | 0.0000 | 0.0000 | 0.0000 | 2,076 |
 
-- Number of trainable parameters.
-- Training time.
-- Inference latency.
-- Model checkpoint size.
+The model performs well on normal (N) and ventricular (V) beats but struggles to identify supraventricular (S), fusion (F), and unknown (Q) beats. Its predictions are strongly biased toward the majority N class.
 
-The external dataset and held-out MIT-BIH test set are not used for hyperparameter optimization.
+The final test metrics were independently recalculated from the saved checkpoint and matched the metrics recorded during final retraining.
+
+<figure style="text-align: center;">
+  <img src="results\figures\mitbih_confusion_matrix.png" alt="Image 1" style="width: 100%;">
+
+  <figcaption>MIT-BIH Confusion Matrix</figcaption>
+</figure>
+
+### 6.4 INCART external evaluation
+
+The final MIT-BIH-trained model was evaluated directly on 56,745 heartbeat segments from the INCART database.
+
+| Metric | Result |
+|---|---:|
+| External test loss | 0.2834 |
+| Accuracy | 0.9174 |
+| Macro precision | 0.3912 |
+| Macro recall | 0.3600 |
+| Macro F1-score | 0.3543 |
+
+**Per-class performance:**
+
+| Class | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| N | 0.9601 | 0.9748 | 0.9674 | 49,705 |
+| S | 0.0667 | 0.2162 | 0.1019 | 643 |
+| V | 0.9202 | 0.5468 | 0.6860 | 6,330 |
+| F | 0.0092 | 0.0625 | 0.0160 | 64 |
+| Q | 0.0000 | 0.0000 | 0.0000 | 3 |
+
+The model achieved higher accuracy and macro-F1 on INCART than on the MIT-BIH test set. N and S classification improved, while V performance decreased slightly. Q-class performance cannot be meaningfully assessed from only three external examples.
+
+<figure style="text-align: center;">
+  <img src="results\figures\incart_confusion_matrix.png" alt="Image 1" style="width: 100%;">
+
+  <figcaption>INCART Confusion Matrix</figcaption>
+</figure>
+
+
+### 6.5 Cross-dataset comparison
+
+| Metric | MIT-BIH | INCART |
+|---|---:|---:|
+| Number of beats | 31,734 | 56,745 |
+| Accuracy | 0.8273 | 0.9174 |
+| Macro precision | 0.3727 | 0.3912 |
+| Macro recall | 0.3690 | 0.3600 |
+| Macro F1-score | 0.3305 | 0.3543 |
+| Test loss | 1.1022 | 0.2834 |
+
+INCART achieved a 9.01 percentage-point increase in accuracy and a 0.0238 increase in macro-F1 compared with the MIT-BIH test set.
+
+These results demonstrate that the model can produce strong aggregate performance on an independently collected dataset. However, the different class distributions must be considered when interpreting the comparison. Both datasets remain challenging for minority-class recognition.
+
+
+
+
+### 6.6 Computational Benchmarking
+
+The final RR-enhanced 1D ResNet contains **5,005,861 trainable parameters**, with a checkpoint size of **19.27 MB**. CPU inference benchmarking on the 31,734-beat MIT-BIH test set took an average of **31.10 seconds**, corresponding to approximately **0.98 ms per beat** and a throughput of **1,020.5 beats per second**. These results indicate that the model has a relatively compact architecture and efficient inference performance on CPU, suggesting potential suitability for real-time ECG classification applications.
+
+### 6.7 Prediction Distribution Analysis
+
+Comparison of the true and predicted class distributions revealed substantial differences in the model's classification behaviour.
+
+<figure style="text-align: center;">
+  <img src="results\figures\prediction_distribution.png" alt="Image 1" style="width: 100%;">
+
+  <figcaption>Final model's prediction distribution</figcaption>
+</figure>
+
+On MIT-BIH, the model overpredicted the N class (88.00% versus 81.90% of actual beats) and severely underpredicted S (0.23% versus 4.75%). It also overpredicted F despite this class representing only 0.08% of the test set. Notably, the model never predicted Q, which accounted for 6.54% of the test samples.
+
+On INCART, the predicted N distribution (88.93%) was close to the actual proportion (87.59%). S was overpredicted (3.67% versus 1.13%), while V was underpredicted (6.63% versus 11.16%). Q was again never predicted.
+
+These findings demonstrate that overall accuracy conceals substantial class-specific weaknesses. The model's prediction behaviour also differs between datasets, particularly for S and V, highlighting the challenges of minority-class recognition and cross-dataset generalisation.
+
+### 6.8 Error Analysis
+
+Detailed error analysis revealed substantial class-specific weaknesses and dataset-dependent misclassification patterns.
+
+On MIT-BIH, the most frequent errors were Q beats classified as N (2,075 cases), S beats classified as N (984 cases), and N beats incorrectly classified as F (907 cases). The model achieved high N recall (94.27%) and reasonable V recall (80.80%), but performed poorly on S (1.73%), F (7.69%), and Q (0%).
+
+On INCART, the dominant errors involved V beats classified as N (1,689 cases) or S (1,113 cases). N beats were also incorrectly classified as S in 828 cases. Although S recall improved from 1.73% on MIT-BIH to 21.62% on INCART, this was accompanied by a substantial number of false-positive S predictions. V recall decreased from 80.80% to 54.68%.
+
+The model consistently struggled with F and Q classification. These results highlight the challenges of severe class imbalance, inter-dataset differences, and distinguishing morphologically similar heartbeat categories. In particular, the poor minority-class performance demonstrates why accuracy alone is insufficient for evaluating this classification task.
 
 ## 7. Repository Structure
 
@@ -316,12 +412,17 @@ ecg-deep-learning/
 │   └── rr_enhanced_best.pth
 │   └── final_rr_resnet.pth
 ├── results/
-│   └── final_training_history.csv
+│   ├── final_training_history.csv
+│   ├── computational_benchmark.csv
+│   ├── prediction_distribution.csv
+│   ├── classwise_error_analysis.csv
+│   └── top_class_confusions.csv
+├── figures/
+│   └── evaluation plots and confusion matrices
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
-
 
 ## 8. Completed Work
 
@@ -362,28 +463,45 @@ ecg-deep-learning/
 - [x] Training and validation loss visualization implemented.
 - [x] Final training history saved.
 
-## 9. Remaining Work
+### Final evaluation and benchmarking
 
-- [ ] Independently verify the AAMI annotation mapping.
-- [ ] Finalize and document the waveform normalization strategy.
-- [ ] Complete the final consolidated notebook.
-- [ ] Evaluate the final model on the held-out MIT-BIH test set.
-- [ ] Perform external INCART cross-dataset evaluation.
-- [ ] Verify external annotation and class compatibility.
-- [ ] Compare MIT-BIH and INCART per-class performance.
-- [ ] Benchmark inference latency and computational efficiency.
-- [ ] Perform confusion-matrix and error analysis.
-- [ ] Document limitations, generalisation challenges, and final conclusions.
+- [x] Final model reconstructed from saved checkpoint.
+- [x] Checkpoint weights loaded and architecture verified.
+- [x] MIT-BIH held-out test evaluation completed.
+- [x] MIT-BIH accuracy and macro-averaged metrics calculated.
+- [x] MIT-BIH per-class classification report generated.
+- [x] MIT-BIH confusion matrix generated and analysed.
+- [x] MIT-BIH results verified against saved checkpoint metrics.
+- [x] INCART external dataset loaded and prepared.
+- [x] MIT-BIH RR normalization statistics reused for INCART.
+- [x] INCART external evaluation completed without fine-tuning.
+- [x] INCART per-class classification report generated.
+- [x] INCART confusion matrix generated and analysed.
+- [x] MIT-BIH and INCART aggregate and per-class results compared.
+- [x] True-versus-predicted class distributions analysed.
+- [x] Class-wise false positives, false negatives, and false-negative rates calculated.
+- [x] Most frequent class-confusion pairs identified for both datasets.
+- [x] CPU inference latency and throughput benchmarked.
+- [x] Model parameter count and checkpoint size recorded.
+- [x] Computational benchmark and error-analysis results saved.
+- [x] Limitations and evaluation findings documented in the README.
 
-## 10. Outstanding Considerations
+## 9. Outstanding Considerations
 
-- **Class imbalance:** S and F recognition remain challenging. Previous class-weighted loss and sampling approaches did not produce meaningful improvements.
-- **Validation performance:** The selected experiment achieved a validation macro-F1 of 0.4708. This indicates that minority-class recognition remains an important limitation.
-- **Subject-independent splitting:** The existing split is unstratified. Class-wise results should be interpreted with the corresponding sample counts.
-- **RR features:** Their contribution to classification and generalisation must be assessed through controlled comparisons.
-- **External generalisation:** INCART differs from MIT-BIH in sampling frequency, lead configuration, patients, and acquisition conditions.
+- **Class imbalance:** The model performs substantially better on N and V than on S, F, and Q. Previous class-weighted loss, sampling, and alternative loss-function experiments did not meaningfully improve validation macro-F1.
+- **Prediction bias and false positives:** On MIT-BIH, the model predicts N for 88.00% of beats despite an actual proportion of 81.90%, predicts S for only 0.23% of beats, and never predicts Q. It also produces 987 F predictions, of which only two are correct. On INCART, N predictions are closer to the true distribution, but V is underpredicted and S is overpredicted.
+- **Dataset-dependent errors:** The dominant MIT-BIH errors include Q→N (2,075 beats) and S→N (984 beats). On INCART, the largest error groups are V→N (1,689 beats) and V→S (1,113 beats). This indicates that class-specific behaviour changes between datasets.
+- **Validation performance:** The selected optimization experiment achieved a validation macro-F1 of 0.4708, while the final retraining run achieved 0.3998. Results from the optimization experiment and final retraining must remain distinct.
+- **Subject-independent splitting:** The existing MIT-BIH split is unstratified. Class-wise results should be interpreted alongside their support counts.
+- **Rare classes:** The MIT-BIH test set contains only 26 F beats, while INCART contains only 64 F beats and three Q beats. Performance estimates for these classes are therefore particularly uncertain.
+- **External class distribution:** INCART has a different class distribution from MIT-BIH, with 87.59% N beats. This affects the interpretation of aggregate accuracy and macro-averaged metrics.
+- **Cross-dataset generalisation:** INCART achieved higher aggregate accuracy and macro-F1 than the MIT-BIH test set, but performance varied across classes. The model's ability to generalize should not be inferred from accuracy alone.
+- **RR features:** The final model uses three RR-derived features normalized using MIT-BIH training statistics. The same statistics are retained for external evaluation.
 - **Reproducibility:** Preserve the selected configuration, random seed, training history, preprocessing statistics, and model checkpoint.
-- **Evaluation integrity:** Do not use held-out test data for hyperparameter selection or model development.
+- **Evaluation integrity:** Neither the held-out MIT-BIH test set nor INCART is used for hyperparameter selection or model development.
+
+
+
 
 ## 11. Technologies
 
