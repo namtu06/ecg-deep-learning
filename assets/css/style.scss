@@ -31,3 +31,9 @@ pre, code {
   border: 1px solid #30363d !important;
   color: #c9d1d9 !important;
 }
+
+img[src$=".svg"] {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+}
