@@ -1,0 +1,11 @@
+index,experiment,configuration,best_epoch,val_loss,val_accuracy,val_macro_f1,parameters,training_time_seconds
+20,RR-ResNet-16Blocks-BS128,"{'n_blocks': 16, 'norm_type': 'batch', 'dropou...",15.0,0.949131,0.821851,0.470838,5005861,429.793340
+10,RR-ResNet-16Blocks-LR3e-4,"{'n_blocks': 16, 'norm_type': 'batch', 'learni...",13.0,0.828546,0.839291,0.465220,5005861,283.118151
+16,RR-ResNet-16Blocks-Dropout0.1,"{'n_blocks': 16, 'norm_type': 'batch', 'dropou...",13.0,1.204635,0.831364,0.463321,5005861,283.192805
+0,RR-enhanced ResNet — Reference,"{'normalization': 'batch', 'n_blocks': 3, 'str...",NaN,1.143511,0.831508,0.456364,77957,NaN
+32,Final-Adjustment-Dropout0.2-WD0,"{'n_blocks': 16, 'norm_type': 'batch', 'dropou...",10.0,1.318323,0.836120,0.451093,5005861,426.012901
+25,RR-ResNet-16Blocks-FocalGamma3,"{'n_blocks': 16, 'norm_type': 'batch', 'dropou...",17.0,0.503809,0.834390,0.450268,5005861,283.956926
+22,RR-ResNet-16Blocks-WeightedCE,"{'n_blocks': 16, 'norm_type': 'batch', 'dropou...",13.0,1.648737,0.790862,0.439515,5005861,278.354195
+17,RR-ResNet-16Blocks-Dropout0.2,"{'n_blocks': 16, 'norm_type': 'batch', 'dropou...",20.0,0.839410,0.825886,0.425393,5005861,287.877284
+11,RR-ResNet-16Blocks-LR1e-3,"{'n_blocks': 16, 'norm_type': 'batch', 'learni...",9.0,0.950650,0.836841,0.418930,5005861,283.735836
+5,RR-ResNet-2Blocks,"{'normalization': 'batch', 'n_blocks': 2, 'cha...",5.0,1.409528,0.802321,0.418190,24997,59.914252

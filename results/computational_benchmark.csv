@@ -1,0 +1,2 @@
+Device,Total parameters,Trainable parameters,Checkpoint size (MB),Test samples,Average inference time (s),Average batch latency (ms),Average sample latency (ms),Throughput (samples/s)
+cpu,5005861,5005861,19.26747417449951,31734,31.09577799998224,125.38620161283163,0.9798883846972408,1020.5243940196037

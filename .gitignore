@@ -30,7 +30,7 @@ models/
 *.joblib
 
 # Generated results (keep folder structure)
-results/*
+
 !results/.gitkeep
 
 # Logs
